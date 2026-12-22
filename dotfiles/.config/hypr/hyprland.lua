@@ -84,36 +84,6 @@ local tertiary_fixed_dim            = "rgba(e1bbddff)"
 -- https://wiki.hypr.land/Configuring/Basics/Monitors/
 
 hl.monitor({
-    output   = "desc:LG Electronics LG HDR 4K 0x0004B7BD",
-    mode     = "3840x2160@60.0",
-    position = "0x0",
-    scale    = 1.5,
-    bitdepth = 10,
-    vrr      = true,
-    cm       = "dcip3",
-})
-
-hl.monitor({
-    output   = "desc:Samsung Electric Company S24F350 H4ZN800216",
-    mode     = "1920x1080@72.0",
-    position = "2560x180",
-    scale    = 1.0,
-    bitdepth = 10,
-    vrr      = true,
-    cm       = "dcip3",
-})
-
-hl.monitor({
-    output   = "desc:Samsung Electric Company S24F350 H4ZN718035",
-    mode     = "1920x1080@72.0",
-    position = "-1920x180",
-    scale    = 1.0,
-    bitdepth = 10,
-    vrr      = true,
-    cm       = "dcip3",
-})
-
-hl.monitor({
     output   = "vnc",
     mode     = "2560x1600@60",
     position = "0x-2000",
@@ -176,7 +146,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm app -- wayvnc -g -o vnc 0.0.0.0")
     --hl.exec_cmd("uwsm app -- ~/.config/wayvnc/event-watcher.sh")
     hl.exec_cmd("ulauncher")
-    hl.exec_cmd("uwsm app -- ~/.config/pipewire/scripts/volumecontrol.py")
     hl.exec_cmd("uwsm app -- hyprpm reload")
     --hl.exec_cmd("sunshine")
     hl.exec_cmd("pidof hyprlock || hyprlock")
@@ -471,22 +440,6 @@ hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURC
 -- Brightness
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("monitorctl b -i 10"), { repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("monitorctl b -d 10"), { repeating = true })
-
-hl.bind("XF86Calculator", function()
-    hl.timer(function()
-        local samsung1 = "desc:Samsung Electric Company S24F350 H4ZN718035"
-        local samsung2 = "desc:Samsung Electric Company S24F350 H4ZN800216"
-
-        if hl.get_monitor(samsung1) ~= nil then
-            hl.dispatch(hl.dsp.dpms({ action = "toggle", monitor = samsung1 }))
-        end
-
-        if hl.get_monitor(samsung2) ~= nil then
-            hl.dispatch(hl.dsp.dpms({ action = "toggle", monitor = samsung2 }))
-        end
-    end, { timeout = 1000, type = "oneshot" })
-end)
-
 ------------------------------------------------------------
 ---- WINDOW RULES ----
 ------------------------------------------------------------
@@ -632,23 +585,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "steam",
-    match = { class = "steam" },
-    workspace = 2, no_initial_focus = true,
-})
-
-hl.window_rule({
     name = "tearing",
     match = { fullscreen },
     immediate = 1
-})
-
-
-hl.device({
-    name    = "logitech-wireless-receiver-mouse",
-    enabled = false,
-})
-hl.device({
-    name    = "keychron--keychron-link--keyboard",
-    enabled = false,
 })
