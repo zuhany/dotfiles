@@ -1,85 +1,5 @@
 [
   {
-    "group":"Status Bar",
-    "description":"Configuration of the Waybar status bar.",
-    "settings":[{
-        "name": "Select Waybar Theme",
-        "id": "theme_folder",
-        "instructions": "Choose your theme:",
-        "file": "~/.config/ml4w/settings/waybar-theme.sh",
-        "type": "folders",
-        "folder": "~/.config/waybar/themes",
-        "mode": "overwrite",
-        "default": "ml4w-glass-center",
-        "post_command": "~/.config/waybar/waybar-quickshell.sh"
-    },{
-      "name": "Show App Menu",
-      "id": "toggle_appmenu",
-      "instructions": "Do you want to show the app menu?",
-      "file": "~/.config/ml4w/settings/waybar_appmenu.sh",
-      "type": "toggle",
-      "mode": "overwrite",
-      "default": "False",
-      "true_value": "True",
-      "false_value": "False",
-      "post_command": "~/.config/waybar/launch.sh"
-    },{
-      "name": "Show Taskbar",
-      "id": "toggle_taskbar",
-      "instructions": "Do you want to show the task bar?",
-      "file": "~/.config/ml4w/settings/waybar_taskbar.sh",
-      "type": "toggle",
-      "mode": "overwrite",
-      "default": "False",
-      "true_value": "True",
-      "false_value": "False",
-      "post_command": "~/.config/waybar/launch.sh"
-    },{
-      "name": "Show Quicklinks Menu",
-      "id": "toggle_quicklinks",
-      "instructions": "Do you want to show the quicklinks?",
-      "file": "~/.config/ml4w/settings/waybar_quicklinks.sh",
-      "type": "toggle",
-      "mode": "overwrite",
-      "default": "False",
-      "true_value": "True",
-      "false_value": "False",
-      "post_command": "~/.config/waybar/launch.sh"
-    },{
-      "name": "Show Window Module",
-      "id": "toggle_window",
-      "instructions": "Do you want to show the window module?",
-      "file": "~/.config/ml4w/settings/waybar_window.sh",
-      "type": "toggle",
-      "mode": "overwrite",
-      "default": "False",
-      "true_value": "True",
-      "false_value": "False",
-      "post_command": "~/.config/waybar/launch.sh"
-    },{
-      "name": "Show Network Module",
-      "id": "toggle_network",
-      "instructions": "Do you want to show the network module?",
-      "file": "~/.config/ml4w/settings/waybar_network.sh",
-      "type": "toggle",
-      "mode": "overwrite",
-      "default": "True",
-      "true_value": "True",
-      "false_value": "False",
-      "post_command": "~/.config/waybar/launch.sh"
-    },{
-      "name": "Show Systray Module",
-      "id": "toggle_systray",
-      "instructions": "Do you want to show the systray module?",
-      "file": "~/.config/ml4w/settings/waybar_systray.sh",
-      "type": "toggle",
-      "mode": "overwrite",
-      "default": "True",
-      "true_value": "True",
-      "false_value": "False",
-      "post_command": "~/.config/waybar/launch.sh"
-    }]
-  },{
     "group":"Appearance",
     "description":"Change some settings to customize the look and feel.",
     "settings":[{
@@ -179,7 +99,7 @@
       "file": "~/.config/ml4w/settings/wallpaper-app",
       "type": "choose",
       "mode": "overwrite",
-      "default": "quickshell",
+      "default": "waypaper",
       "options": ["quickshell", "waypaper"]
     },{
       "name": "Default Terminal",
@@ -321,15 +241,6 @@
         "mode": "replace",
         "match": "source = ~/.config/hypr/conf/windowrules/.*",
         "default": "default.conf"
-    },{
-      "name": "Launcher",
-      "id": "system_launcher",
-      "instructions": "PLease select the launcher. Walker needs to be installed separately.",
-      "file": "~/.config/ml4w/settings/launcher",
-      "type": "choose",
-      "mode": "overwrite",
-      "default": "rofi",
-      "options": ["rofi", "walker"]
     }]
   }
 ]

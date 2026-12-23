@@ -1,0 +1,13 @@
+# Hyprland stack that is newer than the Debian 13 stable packages
+hyprland
+hyprland-dev
+hyprpaper
+hyprlock
+hypridle
+hyprpicker
+hyprsunset
+uwsm
+quickshell
+xdg-desktop-portal-hyprland
+libxkbcommon-dev
+libxkbregistry0

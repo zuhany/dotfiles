@@ -85,6 +85,10 @@ if [[ $(_checkCommandExists "pacman") == 0 ]]; then
 # Fedora
 elif [[ $(_checkCommandExists "dnf") == 0 ]]; then
     sudo dnf upgrade
+# Debian
+elif [[ $(_checkCommandExists "apt-get") == 0 ]]; then
+    sudo apt-get update
+    sudo apt-get full-upgrade
 else
     echo ":: ERROR - Platform not supported"
     echo "Press [ENTER] to close."
@@ -96,9 +100,6 @@ echo
 echo ":: Searching for Flatpak updates..."
 flatpak update
 echo
-
-# Reload Waybar
-pkill -RTMIN+1 waybar
 
 # Finishing
 echo ":: Update complete! Press [ENTER] to close."

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+    echo "Hyprbars setup must run from an active Hyprland session." >&2
+    exit 1
+fi
+
+if ! command -v hyprpm >/dev/null 2>&1; then
+    echo "hyprpm is required to install the Hyprbars plugin." >&2
+    exit 1
+fi
+
+if ! hyprpm list 2>/dev/null | grep -qF "hyprland-plugins"; then
+    printf 'y\n' | hyprpm add https://github.com/hyprwm/hyprland-plugins
+fi
+
+if ! hyprpm enable hyprbars; then
+    hyprpm update
+    hyprpm enable hyprbars
+fi
+
+hyprpm reload
+hyprctl reload

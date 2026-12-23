@@ -3,6 +3,7 @@
 # Fonts
 # --------------------------------------------------------------
 
-sudo cp -rf ./setup/fonts/FiraCode /usr/share/fonts
-sudo cp -rf ./setup/fonts/Fira_Sans /usr/share/fonts
-sudo cp -rf ./setup/fonts/Material-Icons /usr/share/fonts
+setup_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+font_dir="$HOME/.local/share/fonts"
+mkdir -p "$font_dir"
+cp -rf "$setup_dir/fonts/FiraCode" "$setup_dir/fonts/Fira_Sans" "$setup_dir/fonts/Material-Icons" "$font_dir/"

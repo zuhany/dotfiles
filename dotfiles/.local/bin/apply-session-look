@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+export XCURSOR_THEME=Adwaita
+export XCURSOR_SIZE=24
+
+gsettings set org.gnome.desktop.interface cursor-theme "$XCURSOR_THEME"
+hyprctl setcursor "$XCURSOR_THEME" "$XCURSOR_SIZE"
+
+if ! awww query >/dev/null 2>&1; then
+    mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/ml4w"
+    awww-daemon >"${XDG_CACHE_HOME:-$HOME/.cache}/ml4w/awww-daemon.log" 2>&1 &
+fi
+
+for _ in {1..50}; do
+    if awww query >/dev/null 2>&1; then
+        waypaper --restore
+        exit
+    fi
+    sleep 0.2
+done
+
+echo "awww daemon did not become ready; cannot restore wallpaper with Waypaper." >&2
+exit 1

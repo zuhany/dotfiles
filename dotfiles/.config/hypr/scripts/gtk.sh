@@ -41,6 +41,10 @@ gsettings set "$gnome_schema" cursor-theme "$cursor_theme"
 gsettings set "$gnome_schema" font-name "$font_name"
 gsettings set "$gnome_schema" color-scheme "$prefer_dark_theme_value"
 
+# Portal backends cache GTK settings at startup; restart them after applying
+# the theme so file pickers inherit the current appearance.
+systemctl --user try-restart xdg-desktop-portal-gtk.service xdg-desktop-portal.service
+
 # Update cursor for Hyprland
 if [ -f ~/.config/hypr/conf/cursor.conf ]; then
     echo "exec-once = hyprctl setcursor $cursor_theme $cursor_size" >~/.config/hypr/conf/cursor.conf

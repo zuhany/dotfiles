@@ -83,13 +83,25 @@ local tertiary_fixed_dim            = "rgba(e1bbddff)"
 ------------------------------------------------------------
 -- https://wiki.hypr.land/Configuring/Basics/Monitors/
 
+--hl.monitor({
+--    output   = "vnc",
+--    mode     = "2560x1600@60",
+--    position = "0x-2000",
+--    scale    = 1.5,
+--})
 hl.monitor({
-    output   = "vnc",
-    mode     = "2560x1600@60",
-    position = "0x-2000",
-    scale    = 1.5,
+    output   = "desc:Lenovo Group Limited G24e-20 UK602V21",
+    mode     = "1920x1080@100.00Hz",
+    position = "0x0",
+    bitdepth = 10,
+    vrr      = true,
+    cm       = "dcip3",
+    scale    = 1,
 })
-
+hl.monitor({
+    output = "vnc",
+    disabled = 1,
+})
 -- Fallback rule for anything unmatched above
 hl.monitor({
     output   = "",
@@ -130,31 +142,28 @@ hl.config({
 -- https://wiki.hypr.land/Configuring/Basics/Autostart/
 -- exec-once -> hook the "hyprland.start" event, fires once per session.
 -- Inside the callback, use hl.exec_cmd(...) directly (not through hl.dispatch).
-hl.plugin.load("/etc/hypr-plugins/hyprbars.so")
+hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
+    hl.exec_cmd("uwsm app -- ~/.config/hypr/scripts/gtk.sh")
+    hl.exec_cmd("uwsm app -- ~/.local/bin/apply-session-look")
     hl.exec_cmd("uwsm app -- ~/.config/ml4w/listeners.sh --startall")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-    hl.exec_cmd("uwsm app -- ~/.config/ml4w/scripts/ml4w-wallpaper-app --restore")
     hl.exec_cmd("uwsm app -- ~/.config/ml4w/scripts/ml4w-autostart")
-    hl.exec_cmd("uwsm app -- ~/.config/hypr/scripts/gtk.sh")
     hl.exec_cmd("uwsm app -- hypridle")
     hl.exec_cmd("uwsm app -- wl-paste --watch cliphist store")
     hl.exec_cmd("uwsm app -- ~/.config/hypr/scripts/cleanup.sh")
-    hl.exec_cmd("uwsm app -- wayle shell")
     hl.exec_cmd("uwsm app -- hyprctl output create headless vnc")
     hl.exec_cmd("uwsm app -- wayvnc -g -o vnc 0.0.0.0")
     --hl.exec_cmd("uwsm app -- ~/.config/wayvnc/event-watcher.sh")
     hl.exec_cmd("ulauncher")
-    hl.exec_cmd("uwsm app -- hyprpm reload")
+    hl.exec_cmd("uwsm app -- ~/.config/hypr/scripts/hyprbars-login.sh")
     --hl.exec_cmd("sunshine")
+    hl.exec_cmd("uwsm app -- ~/.local/bin/wayle-session")
     hl.exec_cmd("pidof hyprlock || hyprlock")
 end)
 
 -- Plain `exec` (re-run on every config reload, unlike exec-once):
 hl.exec_cmd("~/.config/com.ml4w.hyprlandsettings/hyprctl.sh")
-hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"')
-hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3"')
 
 ------------------------------------------------------------
 ---- LOOK AND FEEL ----
@@ -281,13 +290,6 @@ hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3,  bezier = "
 ------------------------------------------------------------
 -- https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
-hl.workspace_rule({ workspace = 1,  monitor = "desc:LG Electronics LG HDR 4K 0x0004B7BD", default = true })
-hl.workspace_rule({ workspace = 2,  monitor = "desc:LG Electronics LG HDR 4K 0x0004B7BD" })
-hl.workspace_rule({ workspace = 3,  monitor = "desc:LG Electronics LG HDR 4K 0x0004B7BD" })
-hl.workspace_rule({ workspace = 4,  monitor = "desc:Samsung Electric Company S24F350 H4ZN718035", default = true })
-hl.workspace_rule({ workspace = 5,  monitor = "desc:Samsung Electric Company S24F350 H4ZN800216", default = true })
-hl.workspace_rule({ workspace = 10, monitor = "desc:LG Electronics LG HDR 4K 0x0004B7BD" })
-
 -- "Smart gaps" / no gaps when only one window
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
 hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
@@ -300,43 +302,46 @@ hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
 -- is Turing-complete Lua — check the plugin's own docs/README if this
 -- section doesn't take effect after `hyprpm reload`.
 
-hl.config({
-    plugin = {
-        hyprbars = {
-            bar_height            = 30,
-            bar_buttons_alignment = "left",
-            bar_blur              = true,
-            icon_on_hover         = true,
-            bar_padding           = 7,
-            inactive_button_color = "rgba(00000040)",
-            on_double_click       = "hyprctl dispatch fullscreen 1",
+
+
+if hl.plugin.hyprbars ~= nil then
+    hl.config({
+        plugin = {
+            hyprbars = {
+                bar_height            = 30,
+                bar_buttons_alignment = "left",
+                bar_blur              = true,
+                icon_on_hover         = true,
+                bar_padding           = 7,
+                inactive_button_color = "rgba(00000040)",
+                on_double_click       = "hyprctl dispatch fullscreen 1",
+            },
         },
-    },
-})
+    })
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgb(ff4040)",
+        fg_color = "rgb(000000)",
+        size     = 13,
+        icon     = "󰖭",
+        action = "hyprctl dispatch 'hl.dsp.window.close()'"
+    })
 
-hl.plugin.hyprbars.add_button({
-    bg_color = "rgb(ff4040)",
-    fg_color = "rgb(000000)",
-    size     = 13,
-    icon     = "󰖭",
-    action = "hyprctl dispatch 'hl.dsp.window.close()'"
-})
+    --hl.plugin.hyprbars.add_button({
+    --    bg_color = "rgb(eeee11)",
+    --    fg_color = "rgb(000000)",
+    --    size     = 13,
+    --    icon     = "━",
+    --    action   = "hyprctl dispatch exec ~/.config/hypr/scripts/specialworkspace.sh",
+    --})
 
-hl.plugin.hyprbars.add_button({
-    bg_color = "rgb(eeee11)",
-    fg_color = "rgb(000000)",
-    size     = 13,
-    icon     = "━",
-    action   = "hyprctl dispatch exec ~/.config/hypr/scripts/specialworkspace.sh",
-})
-
-hl.plugin.hyprbars.add_button({
-    bg_color = "rgb(40ff40)",
-    fg_color = "rgb(000000)",
-    size     = 13,
-    icon     = "⛶",
-    action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']]
-})
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgb(40ff40)",
+        fg_color = "rgb(000000)",
+        size     = 13,
+        icon     = "⛶",
+        action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']]
+    })
+end
 
 ------------------------------------------------------------
 ---- KEYBINDINGS ----
@@ -397,21 +402,20 @@ hl.bind("ALT + Tab", hl.dsp.window.cycle_next(), { repeating = true })
 hl.bind("ALT + Tab", hl.dsp.window.bring_to_top(), { repeating = true })
 
 hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("hyprctl reload"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("hyprland-run"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/hyprland-run"))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(HYPRSCRIPTS .. "/toggle-animations.sh"))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/screenshot.sh"))
 hl.bind(mainMod .. " + ALT + F", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/screenshot.sh --instant"))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/screenshot.sh --instant-area"))
 hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/text-extractor.sh"))
 hl.bind(mainMod .. " + CTRL + Q", hl.dsp.exec_cmd("uwsm app -- qs ipc call power toggle"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-app --random"))
-hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-app"))
-hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-automation"))
+--hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-app --random"))
+--hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-app"))
+--hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-automation"))
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ulauncher-toggle"))
 hl.bind(mainMod .. " + CTRL + K", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/keybindings.sh"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/loadconfig.sh"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-cliphist"))
-hl.bind(mainMod .. " + CTRL + T", hl.dsp.exec_cmd("uwsm app -- ~/.config/waybar/themeswitcher.sh"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/scripts/ml4w-toggle-theme"))
 hl.bind(mainMod .. " + ALT + G", hl.dsp.exec_cmd(HYPRSCRIPTS .. "/gamemode.sh"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
@@ -426,10 +430,10 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(mainMod .. " + X", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + X", hl.dsp.window.move({ workspace = "special:magic" }))
-hl.bind(mainMod .. " + Y", hl.dsp.workspace.toggle_special("spcleft"))
-hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.window.move({ workspace = "special:spcleft" }))
+--hl.bind(mainMod .. " + X", hl.dsp.workspace.toggle_special("magic"))
+--hl.bind(mainMod .. " + SHIFT + X", hl.dsp.window.move({ workspace = "special:magic" }))
+--hl.bind(mainMod .. " + Y", hl.dsp.workspace.toggle_special("spcleft"))
+--hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.window.move({ workspace = "special:spcleft" }))
 
 -- Volume
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })

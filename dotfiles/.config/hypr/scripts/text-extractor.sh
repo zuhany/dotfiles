@@ -40,6 +40,9 @@ if [[ $(_checkCommandExists "pacman") == 0 ]]; then
 # Fedora
 elif [[ $(_checkCommandExists "dnf") == 0 ]]; then
     OCR_LANGUAGE_LIST="$(dnf list --installed | grep -iE "tesseract-(ocr|data|langpack)*-" | awk -F '-' '{print $NF}')"
+# Debian
+elif [[ $(_checkCommandExists "dpkg-query") == 0 ]]; then
+    OCR_LANGUAGE_LIST="$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' 'tesseract-ocr-*' 2>/dev/null | awk '$1 ~ /^ii/ {sub(/^tesseract-ocr-/, "", $2); print $2}')"
 # Opensuse
 else
     OCR_LANGUAGE_LIST="$(zypper se -i | grep -iE "tesseract-(ocr|data|langpack)*-" | awk -F '-' '{print $NF}')"

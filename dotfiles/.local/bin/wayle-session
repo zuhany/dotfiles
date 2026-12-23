@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+
+if [[ -x "$HOME/.cargo/bin/wayle" ]]; then
+    exec "$HOME/.cargo/bin/wayle" shell
+fi
+
+exec wayle shell

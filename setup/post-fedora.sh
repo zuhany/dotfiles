@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+repo_path="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+
 # --------------------------------------------------------------
 # Oh My Posh
 # --------------------------------------------------------------
@@ -48,7 +50,7 @@ sudo pip install pywalfox
 # Grimblast
 # --------------------------------------------------------------
 
-sudo cp $repo_path/setup/scripts/grimblast /usr/bin
+sudo install -Dm755 "$repo_path/dotfiles/.local/bin/grimblast" /usr/bin/grimblast
 
 # --------------------------------------------------------------
 # Cursors
@@ -73,3 +75,4 @@ source $repo_path/setup/_icons.sh
 # --------------------------------------------------------------
 
 xdg-user-dirs-update
+"$repo_path/setup/scripts/configure-hyprland.sh"

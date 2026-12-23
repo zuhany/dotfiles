@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+repo_path="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+
 # --------------------------------------------------------------
 # Oh My Posh
 # --------------------------------------------------------------
@@ -28,4 +30,5 @@ source ./setup/_fonts.sh
 # --------------------------------------------------------------
 
 xdg-user-dirs-update
+"$repo_path/setup/scripts/configure-hyprland.sh"
 
