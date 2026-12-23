@@ -361,19 +361,7 @@ end
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/settings/terminal.sh"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/settings/browser.sh"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/settings/filemanager"))
-hl.bind(mainMod .. " + CTRL + E", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/settings/emojipicker.sh"))
 hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/settings/calculator.sh"))
-
--- Cursor zoom in/out — kept as raw hyprctl calls since these read the
--- current zoom_factor at runtime (shell arithmetic, not something the
--- Lua config layer resolves for you at parse time).
-hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.exec_cmd(
-    [[hyprctl keyword cursor:zoom_factor $(awk "BEGIN {print $(hyprctl getoption cursor:zoom_factor | grep 'float:' | awk '{print $2}') + 0.5}")]]
-))
-hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.exec_cmd(
-    [[hyprctl keyword cursor:zoom_factor $(awk "BEGIN {print $(hyprctl getoption cursor:zoom_factor | grep 'float:' | awk '{print $2}') - 0.5}")]]
-))
-hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("hyprctl keyword cursor:zoom_factor 1"))
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(
@@ -382,8 +370,6 @@ hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = 0 }))
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/ml4w/scripts/ml4w-toggle-allfloat"))
-hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("~/.config/ml4w/scripts/ml4w-toggle-float-pin"))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -412,26 +398,13 @@ hl.bind("ALT + Tab", hl.dsp.window.bring_to_top(), { repeating = true })
 
 hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/hyprland-run"))
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(HYPRSCRIPTS .. "/toggle-animations.sh"))
-hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/screenshot.sh"))
+hl.bind("PRINT", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/screenshot.sh"))
 hl.bind(mainMod .. " + ALT + F", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/screenshot.sh --instant"))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/screenshot.sh --instant-area"))
 hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/text-extractor.sh"))
-hl.bind(mainMod .. " + CTRL + Q", hl.dsp.exec_cmd("uwsm app -- qs ipc call power toggle"))
---hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-app --random"))
---hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-app"))
---hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-wallpaper-automation"))
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ulauncher-toggle"))
-hl.bind(mainMod .. " + CTRL + K", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/keybindings.sh"))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("uwsm app -- " .. HYPRSCRIPTS .. "/loadconfig.sh"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("ulauncher-toggle"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("uwsm app -- " .. SCRIPTS .. "/ml4w-cliphist"))
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/scripts/ml4w-toggle-theme"))
-hl.bind(mainMod .. " + ALT + G", hl.dsp.exec_cmd(HYPRSCRIPTS .. "/gamemode.sh"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd(SCRIPTS .. "/ml4w-toggle-hyprsunset"))
-hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("qs -p uwsm app -- $HOME/.config/quickshell/overview ipc call overview toggle"))
-hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("uwsm app -- ~/.config/ml4w/themes/themes.sh"))
-
 -- Workspaces 1-9, 0 -> workspace 10
 for i = 1, 10 do
     local key = i % 10
