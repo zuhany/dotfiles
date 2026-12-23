@@ -66,14 +66,23 @@ take_instant_area() {
     kill "$pid_picker" 2>/dev/null
     trap - EXIT
 
-    # capture and notify
-    grim -g "$region" "$NAME" && notify_user \
-        --a "${APP_NAME}" \
-        --i "${NOTIFICATION_ICON}" \
-        --s "Screenshot saved" \
-        --m "$screenshot_folder/$NAME" \
-        --t 1000
-    [[ -f "$HOME/$NAME" && -d "$screenshot_folder" && -w "$screenshot_folder" ]] && mv "$HOME/$NAME" "$screenshot_folder/"
+    # capture to clipboard and notify
+    if (set -o pipefail; grim -g "$region" - | wl-copy --type image/png); then
+        notify_user \
+            --a "${APP_NAME}" \
+            --i "${NOTIFICATION_ICON}" \
+            --s "Screenshot copied" \
+            --m "Selection copied to clipboard" \
+            --t 1000
+    else
+        notify_user \
+            --a "${APP_NAME}" \
+            --i "${NOTIFICATION_ICON}" \
+            --s "Screenshot failed" \
+            --m "Could not copy selection to clipboard" \
+            --t 1000
+        return 1
+    fi
 }
 
 # Handle instant flags
