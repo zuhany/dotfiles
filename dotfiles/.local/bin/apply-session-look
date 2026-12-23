@@ -3,8 +3,34 @@
 set -Eeuo pipefail
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
-export XCURSOR_THEME=Adwaita
+export XCURSOR_THEME=Bibata-Modern-Ice
 export XCURSOR_SIZE=24
+
+cursor_link="$HOME/.icons/$XCURSOR_THEME"
+if [[ ! -r "$cursor_link/cursors/left_ptr" ]]; then
+    cursor_source=""
+    for candidate in \
+        "${XDG_DATA_HOME:-$HOME/.local/share}/icons/$XCURSOR_THEME" \
+        "/usr/share/icons/$XCURSOR_THEME" \
+        "/usr/local/share/icons/$XCURSOR_THEME"; do
+        if [[ -r "$candidate/cursors/left_ptr" ]]; then
+            cursor_source="$candidate"
+            break
+        fi
+    done
+
+    if [[ -z "$cursor_source" ]]; then
+        echo "Cursor theme $XCURSOR_THEME is not installed." >&2
+        exit 1
+    fi
+    if [[ -e "$cursor_link" || -L "$cursor_link" ]]; then
+        echo "Cursor theme path exists but is unusable: $cursor_link" >&2
+        exit 1
+    fi
+
+    mkdir -p "$HOME/.icons"
+    ln -s "$cursor_source" "$cursor_link"
+fi
 
 gsettings set org.gnome.desktop.interface cursor-theme "$XCURSOR_THEME"
 hyprctl setcursor "$XCURSOR_THEME" "$XCURSOR_SIZE"
