@@ -7,7 +7,7 @@ background-opacity = 20
 button-variant = "basic"
 
 [[bar.layout]]
-monitor = "DP-1"
+monitor = "*"
 show = true
 left = [
     "dashboard",
@@ -24,28 +24,6 @@ right = [
     "bluetooth",
     "network",
     "hyprsunset",
-    "systray",
-    "notifications",
-    "clock",
-    "power",
-]
-
-[[bar.layout]]
-monitor = "*"
-show = true
-left = [
-    "dashboard",
-    "hyprland-workspaces",
-    "cpu",
-    "ram",
-    "storage",
-    "netstat",
-]
-center = ["window-title"]
-right = [
-    "volume",
-    "bluetooth",
-    "network",
     "systray",
     "notifications",
     "clock",

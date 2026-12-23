@@ -451,8 +451,8 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ to
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
 
 -- Brightness
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("monitorctl b -i 10"), { repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("monitorctl b -d 10"), { repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("~/.local/bin/monitorctl b -i 10"), { repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("~/.local/bin/monitorctl b -d 10"), { repeating = true })
 ------------------------------------------------------------
 ---- WINDOW RULES ----
 ------------------------------------------------------------
