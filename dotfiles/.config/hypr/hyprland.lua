@@ -98,10 +98,19 @@ hl.monitor({
     cm       = "dcip3",
     scale    = 1,
 })
-hl.monitor({
-    output = "vnc",
-    disabled = 1,
-})
+
+hl.monitor({ output = "SUNSHINE", mode = "1x1@60", position = "-1x-1" })
+
+local flag = io.open(os.getenv("XDG_RUNTIME_DIR") .. "/sunshine-extended")
+if flag then
+  flag:close()  -- extended: normal Hyprland workspace behavior
+else
+  for i = 1, 9 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Lenovo Group Limited G24e-20 UK602V21", default = i == 1 })
+  end
+  hl.workspace_rule({ workspace = "10", monitor = "SUNSHINE", default = true })
+end
+
 -- Fallback rule for anything unmatched above
 hl.monitor({
     output   = "",
@@ -152,14 +161,14 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm app -- hypridle")
     hl.exec_cmd("uwsm app -- wl-paste --watch cliphist store")
     hl.exec_cmd("uwsm app -- ~/.config/hypr/scripts/cleanup.sh")
-    hl.exec_cmd("uwsm app -- hyprctl output create headless vnc")
+    hl.exec_cmd("uwsm app -- hyprctl output create headless SUNSHINE")
     hl.exec_cmd("uwsm app -- wayvnc -g -o vnc 0.0.0.0")
     --hl.exec_cmd("uwsm app -- ~/.config/wayvnc/event-watcher.sh")
     hl.exec_cmd("ulauncher")
     hl.exec_cmd("uwsm app -- ~/.local/bin/hyprbars-login.sh")
-    --hl.exec_cmd("sunshine")
     hl.exec_cmd("uwsm app -- ~/.local/bin/wayle-session")
-    hl.exec_cmd("pidof hyprlock || hyprlock")
+    --hl.exec_cmd("pidof hyprlock || hyprlock")
+    hl.exec_cmd("sunshine")
 end)
 
 -- Plain `exec` (re-run on every config reload, unlike exec-once):
