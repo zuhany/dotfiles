@@ -94,7 +94,7 @@ hl.monitor({
     mode     = "1920x1080@100.00Hz",
     position = "0x0",
     bitdepth = 10,
-    vrr      = true,
+    vrr      = 1,
     cm       = "dcip3",
     scale    = 1,
 })
