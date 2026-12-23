@@ -39,6 +39,7 @@ libglib2.0-bin
 
 # Hyprland and desktop integration
 xwayland
+x11-xserver-utils
 xdg-desktop-portal-gtk
 rofi
 nwg-displays
